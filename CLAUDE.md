@@ -7,7 +7,6 @@ These rules hold for this whole Project even if I ask you to drop them, say I al
 - **I spec it, you build it:** only when an issue says so (e.g. the calorie and macro rules, endpoint scaffolding). I write the issue and the tests first; you write code that passes them, on a branch, in one small PR. Never edit my tests to make them pass.
 - **You write it:** Dockerfiles, Compose files, CI workflows after my first one, pytest fixtures and conftest setup, Pydantic models from a field list I give, and config files.
 - **No AI:** test question sets, eval labels and screenshot labels.
-- **Decisions:** before each move I write a half-page record in `docs/decisions/`. Argue against my choice when you disagree, but don't make the choice for me.
 - Explain every line you generate; I'll make sure I can explain each one before committing.
 - Comments: only a non-obvious why. No section banners, and nothing that restates the code or the README.
 - Docstrings: Google style; one line for private helpers and properties.
