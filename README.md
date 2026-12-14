@@ -3,8 +3,7 @@
 A check-in coach: weight data in, tested calorie and macro calls and cited
 research advice out.
 
-> Work in progress. Built on the reusable parts of
-> [chess-coach](https://github.com/Murfew/chess-coach).
+> Work in progress.
 
 ## Requirements
 
@@ -17,7 +16,7 @@ research advice out.
 git clone https://github.com/Murfew/checkin-coach.git
 cd checkin-coach
 uv sync
-echo "ANTHROPIC_API_KEY=your-key" > .env
+cp .env.example .env   # then add your ANTHROPIC_API_KEY
 ```
 
 ## Usage

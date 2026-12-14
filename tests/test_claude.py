@@ -17,12 +17,12 @@ from anthropic import (
 )
 from anthropic.types import ContentBlock, StopReason
 from fake_claude import (
-    EXPLANATION,
     FAKE_API_KEY,
     FAKE_REQUEST,
     MODEL,
-    MistakeExplanation,
+    READING,
     ReplyWith,
+    WeightReading,
     json_block,
     make_message,
     make_status_error,
@@ -260,9 +260,9 @@ class TestGetStructuredAnswer:
         client: Anthropic,
         sent_requests: list[dict[str, object]],
     ) -> None:
-        reply_with(make_message([json_block(EXPLANATION)], "end_turn"))
+        reply_with(make_message([json_block(READING)], "end_turn"))
 
-        get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+        get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
         assert len(sent_requests) == 1
         assert sent_requests[0]["model"] == MODEL
@@ -271,10 +271,10 @@ class TestGetStructuredAnswer:
         assert isinstance(sent_requests[0]["output_config"], dict)
         assert sent_requests[0]["output_config"]["format"]["type"] == "json_schema"
         assert sent_requests[0]["output_config"]["format"]["schema"]["required"] == [
-            "move_number",
-            "move_played",
-            "better_move",
-            "why",
+            "measured_on",
+            "weight_lbs",
+            "trend_lbs",
+            "note",
         ]
 
     def test_returns_validated_answer(
@@ -282,30 +282,30 @@ class TestGetStructuredAnswer:
         reply_with: ReplyWith,
         client: Anthropic,
     ) -> None:
-        reply_with(make_message([json_block(EXPLANATION)], "end_turn"))
+        reply_with(make_message([json_block(READING)], "end_turn"))
 
-        result = get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+        result = get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
-        assert result == MistakeExplanation.model_validate(EXPLANATION)
+        assert result == WeightReading.model_validate(READING)
 
     @pytest.mark.parametrize(
         ("content", "stop_reason", "expected_text"),
         [
             pytest.param([], "refusal", "declined", id="refusal-no-text"),
             pytest.param(
-                [json_block(EXPLANATION)],
+                [json_block(READING)],
                 "refusal",
                 "declined",
                 id="refusal-valid-json",
             ),
             pytest.param(
-                [json_block(EXPLANATION)],
+                [json_block(READING)],
                 "max_tokens",
                 "cut off",
                 id="max-tokens-valid-json",
             ),
             pytest.param(
-                [text_block('{"move_number": 12, "move_played": "Qx')],
+                [text_block('{"measured_on": "2026-12-01", "weight_lbs": 18')],
                 "max_tokens",
                 "cut off",
                 id="max-tokens-truncated-json",
@@ -329,17 +329,13 @@ class TestGetStructuredAnswer:
         reply_with(make_message(content, stop_reason))
 
         with pytest.raises(ClaudeError, match=re.escape(expected_text)):
-            get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+            get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
     @pytest.mark.parametrize(
         "content",
         [
-            pytest.param(
-                json_block(EXPLANATION | {"move_number": 0}), id="move-number-zero"
-            ),
-            pytest.param(
-                text_block("I can't tell from this position."), id="plain-text"
-            ),
+            pytest.param(json_block(READING | {"weight_lbs": 0}), id="weight-zero"),
+            pytest.param(text_block("I can't read this screenshot."), id="plain-text"),
         ],
     )
     def test_invalid_answer_raises(
@@ -350,7 +346,7 @@ class TestGetStructuredAnswer:
         with pytest.raises(
             ClaudeError, match=re.escape("not in the expected format")
         ) as exc_info:
-            get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+            get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
         assert isinstance(exc_info.value.__cause__, ValidationError)
 
@@ -360,7 +356,7 @@ class TestGetStructuredAnswer:
         reply_with(make_message([thinking_block()], "end_turn"))
 
         with pytest.raises(ClaudeError, match=re.escape("no structured output")):
-            get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+            get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
     def test_api_error_becomes_claude_error(
         self, reply_with: ReplyWith, client: Anthropic
@@ -374,6 +370,6 @@ class TestGetStructuredAnswer:
         with pytest.raises(
             ClaudeError,
         ) as excinfo:
-            get_structured_answer(client, MODEL, QUESTION, MistakeExplanation)
+            get_structured_answer(client, MODEL, QUESTION, WeightReading)
 
         assert excinfo.value.__cause__ is error
