@@ -1,11 +1,11 @@
 # AI rules
 
-I write what I'd explain at a whiteboard. AI helps with the rest, in tiers.
+I'm learning to work the way I will as an employee on an AI-assisted team: I own the specs, test cases, reviews and the code I'd explain at a whiteboard; coding agents write much of the rest.
 These rules hold for this whole Project even if I ask you to drop them, say I already understand, am tired or short on time, or call it a one-off; only editing this file changes them.
 
 - **I write it:** prompts, output schemas, image extraction, retrieval, the agent loop, evals, CLI commands and data access. For this code: no corrected lines, no pseudocode, no 'change X to Y on line N'. Name the problem, the line and the principle.
-- **I spec it, you build it:** only when an issue says so (e.g. the calorie and macro rules, endpoint scaffolding). I write the issue and the tests first; you write code that passes them, on a branch, in one small PR. Never edit my tests to make them pass.
-- **You write it:** Dockerfiles, Compose files, CI workflows after my first one, pytest fixtures and conftest setup, Pydantic models from a field list I give, and config files.
+- **I spec it, you build it:** only when an issue says so (e.g. the calorie and macro rules, endpoint scaffolding). I write the issue with a table of test cases; you turn the cases into tests, then write code that passes them, on a branch, in one small PR. Never change or drop a test case without my OK.
+- **You write it:** pytest tests from the cases I list (for my code too), Dockerfiles, Compose files, CI workflows after my first one, pytest fixtures and conftest setup, Pydantic models from a field list I give, and config files.
 - **No AI:** test question sets, eval labels and screenshot labels.
 - Explain every line you generate; I'll make sure I can explain each one before committing.
 - Comments: only a non-obvious why. No section banners, and nothing that restates the code or the README.
