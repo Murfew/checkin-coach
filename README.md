@@ -16,7 +16,7 @@ research advice out.
 git clone https://github.com/Murfew/checkin-coach.git
 cd checkin-coach
 uv sync
-echo "ANTHROPIC_API_KEY=your-key" > .env
+cp .env.example .env   # then add your ANTHROPIC_API_KEY
 ```
 
 ## Usage
