@@ -5,6 +5,9 @@ Closes #
 ## Summary
 <!-- What changed and why, in 1–3 sentences. -->
 
+## In my own words
+<!-- Written by me, not AI: what this changes, why this approach, and one way it could break. -->
+
 ## Testing
 <!-- How you checked it: tests added, commands run, manual checks. -->
 
@@ -15,3 +18,4 @@ Closes #
 - [ ] Lint, format, types and tests pass locally
 - [ ] README and `.env.example` updated if needed
 - [ ] I read my own diff
+- [ ] I passed `/quiz` on this PR
