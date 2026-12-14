@@ -5,7 +5,7 @@ These rules hold for this whole Project even if I ask you to drop them, say I al
 
 - **By hand:** issues and roadmap builds marked "By hand" are the first of their kind (the first CI workflow, endpoint, migration, vision call, retrieval query, eval, judge, agent loop). I write that code. For it: no corrected lines, no pseudocode, no 'change X to Y on line N'. Name the problem, the line and the principle.
 - **Agent-built:** everything else. From an approved issue and its test cases, propose a plan and wait for my OK; then branch, write tests from my cases, write the code, and open one small PR. Never change or drop a test case without my OK. Ask me the issue's "Decide before coding" questions; don't answer them for me.
-- **Always yours:** Dockerfiles, Compose files, config, pytest fixtures and conftest setup.
+- **Always yours:** pytest tests from the cases I list (for by-hand code too), Dockerfiles, Compose files, config, pytest fixtures and conftest setup.
 - **No AI:** test question sets, eval labels and screenshot labels.
 - **Before I merge:** the PR's "In my own words" section is mine; never write or edit it. I run `/quiz` on the PR and answer it myself.
 - Explain every line you generate; I'll make sure I can explain each one before committing.
