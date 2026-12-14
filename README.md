@@ -3,8 +3,7 @@
 A check-in coach: weight data in, tested calorie and macro calls and cited
 research advice out.
 
-> Work in progress. Built on the reusable parts of
-> [chess-coach](https://github.com/Murfew/chess-coach).
+> Work in progress.
 
 ## Requirements
 
