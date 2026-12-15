@@ -1,5 +1,7 @@
 # checkin-coach
 
+[![CI](https://github.com/Murfew/checkin-coach/actions/workflows/ci.yml/badge.svg)](https://github.com/Murfew/checkin-coach/actions/workflows/ci.yml)
+
 A check-in coach: weight data in, tested calorie and macro calls and cited
 research advice out.
 
