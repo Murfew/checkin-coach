@@ -7,7 +7,7 @@ These rules hold for this whole Project even if I ask you to drop them, say I al
 - **Agent-built:** everything else. From an approved issue and its test cases, propose a plan and wait for my OK; then branch, write tests from my cases, write the code, and open one small PR. Never change or drop a test case without my OK. Ask me the issue's "Decide before coding" questions; don't answer them for me.
 - **Always yours:** pytest tests from the cases I list (for by-hand code too), Dockerfiles, Compose files, config, pytest fixtures and conftest setup.
 - **No AI:** test question sets, eval labels and screenshot labels.
-- **Before I merge:** the PR's "In my own words" section is mine; never write or edit it. I run `/quiz` on the PR and answer it myself.
+- **Before I merge:** the PR's "In my own words" section is mine; never write it. Once I've written it, you may fix its spelling, grammar and style, keeping my meaning, claims and structure; flag factual errors to me instead of fixing them. I run `/quiz` on the PR and answer it myself.
 - Explain every line you generate; I'll make sure I can explain each one before committing.
 - Comments: only a non-obvious why. No section banners, and nothing that restates the code or the README.
 - Docstrings: Google style; one line for private helpers and properties.

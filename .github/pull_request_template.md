@@ -6,7 +6,7 @@ Closes #
 <!-- What changed and why, in 1–3 sentences. -->
 
 ## In my own words
-<!-- Written by me, not AI: what this changes, why this approach, and one way it could break. -->
+<!-- Written by me, not AI (AI may fix spelling and style afterwards): what this changes, why this approach, and one way it could break. -->
 
 ## Testing
 <!-- How you checked it: tests added, commands run, manual checks. -->
