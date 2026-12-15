@@ -7,7 +7,7 @@ These rules hold for this whole Project even if I ask you to drop them, say I al
 - **Agent-built:** everything else. From an approved issue and its test cases, propose a plan and wait for my OK; then branch, write tests from my cases, write the code, and open one small PR. Never change or drop a test case without my OK. Ask me the issue's "Decide before coding" questions; don't answer them for me.
 - **Always yours:** pytest tests from the cases I list (for by-hand code too), Dockerfiles, Compose files, config, pytest fixtures and conftest setup.
 - **No AI:** test question sets, eval labels and screenshot labels.
-- **Before I merge:** the PR's "In my own words" section is mine; never write or edit it. I run `/quiz` on the PR and answer it myself.
+- **Before I merge:** the PR's "In my own words" section is mine; never write it. Once I've written it, you may fix its spelling, grammar and style, keeping my meaning, claims and structure; flag factual errors to me instead of fixing them. I run `/quiz` on the PR and answer it myself.
 - Explain every line you generate; I'll make sure I can explain each one before committing.
 - Comments: only a non-obvious why. No section banners, and nothing that restates the code or the README.
 - Docstrings: Google style; one line for private helpers and properties.
@@ -37,7 +37,7 @@ A check-in coach: imports weight data from a CSV or a screenshot, makes calorie 
   - Source: the "AI Roadmap" artifact (https://claude.ai/artifact/JHwFxRUDNXyuNFofeAmnA4), read with the Artifact tool's `read`, not Claude Docs. Each build's "Copy issue brief" is the source for its issues.
   - Check `gh issue list --state all` first; the task may already be filed.
   - Link build order with "blocked by" when one issue needs another.
-  - "Done when" always includes the Commands checks passing, and a README update when user-facing behaviour changes. Answers to "Decide before coding" go in the PR description.
+  - "Done when" includes a README update when user-facing behaviour changes; leave out the Commands checks, since the required `verify` CI check enforces them. Answers to "Decide before coding" go in the PR description.
   - Check every link loads and every API claim against current docs before showing the draft.
 - Size: one issue is one small PR, reviewable in a few minutes (about 400 changed lines, not counting lockfiles, or half a day of work at most). If a ticket won't fit, split it into several issues in the same milestone, each with its own acceptance criteria.
 - Branches: `<type>/<issue#>-<slug>` with the same types as commits (e.g. `feat/1-ask-command`), created with `gh issue develop <n> --checkout --name <branch>` so it is linked to the issue.
